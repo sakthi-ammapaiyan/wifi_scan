@@ -1,0 +1,66 @@
+#include <WiFi.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+
+const char* ssid = "wifi name";
+const char* password = "YOUR_HOTSPOT_PASSWORD";
+
+void setup() {
+  Serial.begin(115200);
+
+  Wire.begin(21, 22);
+
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    while (true);
+  }
+
+  display.clearDisplay();
+  display.setTextColor(SSD1306_WHITE);
+  display.setTextSize(1);
+  display.setCursor(0, 10);
+  display.println("ESP32 WIFI");
+  display.println("Connecting...");
+  display.display();
+
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(ssid, password);
+
+  int count = 0;
+  while (WiFi.status() != WL_CONNECTED && count < 30) {
+    delay(500);
+    count++;
+  }
+}
+
+void loop() {
+  display.clearDisplay();
+  display.setCursor(0, 5);
+  display.setTextSize(1);
+
+  if (WiFi.status() == WL_CONNECTED) {
+    display.println("WIFI CONNECTED");
+    display.println();
+
+    display.print("Name:");
+    display.println(WiFi.SSID());
+
+    display.print("IP:");
+    display.println(WiFi.localIP());
+
+    display.print("Signal:");
+    display.print(WiFi.RSSI());
+    display.println(" dBm");
+  } else {
+    display.println("WIFI DISCONNECTED");
+    display.println("Check password");
+  }
+
+  display.display();
+  delay(2000);
+}
