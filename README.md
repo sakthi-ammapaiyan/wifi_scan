@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ESP32 Wi-Fi Scanner & Signal Strength Monitoring
 
 Project Overview
@@ -105,3 +106,6 @@ Future Improvements
 License
 
 This project is intended for educational purposes.
+=======
+# wifi_scan
+>>>>>>> 67d927e520340db27ed811caad18bfacd71784c2
